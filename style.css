@@ -1,0 +1,218 @@
+:root {
+  --navy-dark: #06263d;
+  --navy-main: #0a3d62;
+  --navy-light: #1e5f8a;
+  --warm-amber: #b45309;
+  --amber-glow: #d97706;
+  --bg-surface: #f4f7fa;
+  --card-bg: #ffffff;
+  --text-dark: #0f172a;
+  --text-body: #334155;
+  --border-subtle: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  background-color: var(--bg-surface);
+  color: var(--text-body);
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+/* Sticky Frosted Navigation */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1rem 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--navy-main);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  transition: all 0.25s ease;
+}
+
+nav a:hover {
+  background-color: #e2e8f0;
+  color: var(--navy-main);
+}
+
+nav a.active {
+  background-color: var(--navy-main);
+  color: #ffffff;
+}
+
+/* Hero Banner */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-main) 60%, var(--navy-light) 100%);
+  color: #ffffff;
+  padding: 5rem 0 6rem;
+  text-align: center;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(217, 119, 6, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: #fcd34d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  color: #ffffff;
+  font-size: clamp(2.2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 1.25rem;
+}
+
+.hero-lead {
+  max-width: 680px;
+  margin: 0 auto 2.25rem;
+  font-size: 1.15rem;
+  color: #e2e8f0;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--amber-glow);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+}
+
+.btn-primary:hover {
+  background-color: var(--warm-amber);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Overlapping Feature Cards */
+.main-content {
+  flex: 1;
+  margin-top: -3rem;
+  padding-bottom: 4rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.feature-card {
+  background: var(--card-bg);
+  border-radius: 14px;
+  padding: 2.25rem;
+  box-shadow: 0 10px 30px rgba(10, 61, 98, 0.08);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 36px rgba(10, 61, 98, 0.14);
+}
+
+.card-accent {
+  width: 44px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--navy-main), var(--amber-glow));
+  margin-bottom: 1.25rem;
+}
+
+.feature-card h2 {
+  color: var(--navy-main);
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.feature-card p {
+  line-height: 1.75;
+  color: var(--text-body);
+  font-size: 1.02rem;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--navy-dark);
+  color: #94a3b8;
+  text-align: center;
+  padding: 1.5rem 0;
+  font-size: 0.9rem;
+}
